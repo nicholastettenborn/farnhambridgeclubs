@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farnham Area Bridge Playing Opportunities</title>
+    <style>
+        :root {
+            --color-bg: #f7f5f2;
+            --color-surface: #ffffff;
+            --color-text: #2c2c2c;
+            --color-text-muted: #6b6b6b;
+            --color-accent: #1a5c3a;
+            --color-accent-light: #e8f4ed;
+            --color-border: #e2ddd8;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 8px;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: var(--color-text-muted);
+            max-width: 700px;
+            margin: 0 auto 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .notes {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .notes p {
+            margin-bottom: 0.4rem;
+        }
+
+        .notes p:last-child {
+            margin-bottom: 0;
+        }
+
+        .notes a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        .notes a:hover {
+            text-decoration: underline;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+
+        .card-header {
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .club-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .location {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+        .card-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail {
+            font-size: 0.8rem;
+        }
+
+        .detail-label {
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.15rem;
+        }
+
+        .detail-value {
+            font-size: 0.85rem;
+            color: var(--color-text);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-ebu {
+            background: var(--color-accent-light);
+            color: var(--color-accent);
+        }
+
+
+        .card-footer {
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            background: var(--color-accent-light);
+            transition: background 0.15s ease;
+        }
+
+        .card-footer a:hover {
+            background: #d0eadb;
+            text-decoration: none;
+        }
+
+        .card-footer a.email-link {
+            background: #fef3e2;
+            color: #9a5b13;
+        }
+
+        .card-footer a.email-link:hover {
+            background: #fde7c5;
+        }
+
+        .strength-dots {
+            color: var(--color-accent);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 720px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            header {
+                padding: 1.5rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .card-body {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Farnham Area Bridge Playing Opportunities</h1>
+            <p>Interested in playing this wonderful game, and live in or near the Farnham area? Please see below a list of the many opportunities for pursuing your hobby.</p>
+            <p>Some club sessions are held Face to Face (F2F) and others online using Realbridge or Bridge Base Online (BBO). There are clubs available that suit players at every level of experience.</p>
+            <p>If you plan to visit a club, please contact the secretary to check that a particular session is open to visitors and in case of changes.</p>
+        </header>
+
+        <div class="notes">
+            <p><strong>Notes:</strong></p>
+            <p>1. A rough guide to playing strength: + improvers, ++ friendly, +++ steady, ++++ strong, +++++ very strong.</p>
+            <p>2. Many Golf Clubs also run Bridge Sessions.</p>
+            <p>3. There are many enjoyable Charitable Bridge Events but usually need players to enter as a pair; these include <a href="https://www.brianbridge.net/cafe/" target="_blank" rel="noopener">Cafe Bridge</a>.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Alton BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Alton (F2F) &mdash; Beech Village Hall, Beech</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Monday, 7.20 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;7</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/alton/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:smc@cretch.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Bordon BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Bordon (F2F) &mdash; Whitehall Village Hall</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Wednesday, 7.15 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;7</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/bordon/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:janetwright29@outlook.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Camberley BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Camberley (F2F) &mdash; Camberley Cricket Club, Upper Verran Road</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Mon 7.30 pm / Tue 2.00 pm / Fri 1.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">6&ndash;8 (Fri: 11&ndash;13)</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+ to ++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/camberley/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:members@bridgewebsemail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">3 Counties BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Farnham (F2F) &mdash; Improver &amp; Beginner Classes</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Mon 7.30 pm (Improvers) / Tue 7.00 pm (Beginners)</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+ / ++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/3counties/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:3countiesbridge@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Maltings Duplicate BC</div>
+                    <div class="location">Farnham (F2F) &mdash; The Bourne Club, Lower Bourne</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Tuesday, 1.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">6&ndash;9</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++ / +++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/maltings/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:stephanie.coxon@outlook.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Farnham U3A &mdash; Beginners</div>
+                    <div class="location">Farnham (F2F) &mdash; The Bourne Club, Lower Bourne</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Alternate Wednesdays, 1.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value">Beginners welcome</div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://farnhamu3a.org.uk/groups/bridge/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:andrew267@icloud.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Farnham U3A &mdash; Improvers</div>
+                    <div class="location">Farnham (F2F) &mdash; Farnham Maltings</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Alternate Wednesdays, 1.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://farnhamu3a.org.uk/groups/bridge/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:andrew267@icloud.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Farnham BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Farnham (F2F) &mdash; The Bourne Club, Lower Bourne</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Second Wednesday, April&ndash;October, 7.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;7</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++++ / +++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/farnham/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:farnhambc@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Farnham U3A &mdash; Thursday</div>
+                    <div class="location">Farnham (F2F) &mdash; The Bourne Club, Lower Bourne</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 1.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">6&ndash;8</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://farnhamu3a.org.uk/groups/bridge/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:duncanrweir@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Bourne BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Farnham (F2F) &mdash; Methodist Church Hall, Farnham</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 7.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">8&ndash;12</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++ / ++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/bournefarnham/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:shuna.bournebridge@yahoo.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Bowenhurst BC</div>
+                    <div class="location">Fleet (F2F) &mdash; Catholic Church of Our Lady, 2 Connaught Rd</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 9.30 am</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">7&ndash;9</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++ / +++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="mailto:kathj.williams@btinternet.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Crookham Street Bridge Club</div>
+                    <div class="location">Fleet (F2F)</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Wednesdays, 7.30 pm (not first Wed of month)</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;6</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="mailto:mlwgoodwin@yahoo.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Crookham Village Duplicate BC</div>
+                    <div class="location">Fleet (F2F) &mdash; Methodist Church Hall</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Monday 7.15 pm / Friday 6.45 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;6</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/crookhamvillage/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:rkleppard@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Fleet U3A</div>
+                    <div class="location">Fleet (F2F) &mdash; Multiple sessions available</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Mon am (Improvers) / Tue 2 pm (Lessons) / Wed 2 pm (Beginners) / Thu 2 pm (Duplicate) / Fri 2 pm (Improver lessons)</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value">All levels welcome</div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://fleet.u3asite.uk/groups" target="_blank" rel="noopener">Website</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Tudor &amp; Guildford BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Guildford (F2F) &mdash; Shalford Village Hall, Shalford</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Wednesday 1.30 pm / Thursday 7.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">7&ndash;12</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/tudorguildford/" target="_blank" rel="noopener">Website</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">3 Counties BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Hurtmore (F2F) &mdash; Squirrel Inn, Hurtmore Road</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 7.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+ / ++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/3counties/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:3countiesbridge@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">3 Counties BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Liphook (F2F) &mdash; The Links</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Wednesday, 7.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+ / ++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/3counties/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:3countiesbridge@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Rowledge BC</div>
+                    <div class="location">Rowledge, Farnham (F2F) &mdash; Rowledge Club, Fullers Road</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Wednesday, 7.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">6&ndash;7</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++ / +++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="mailto:bse1@me.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Yateley &amp; Hawley BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Yateley (F2F) &mdash; Sixth Form Centre, Sandhurst School</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Wednesday, 7.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">6&ndash;8</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/yateleyhawleybc/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:chairman@yhbc.org.uk" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Farnham BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Online (Realbridge)</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Monday 7.30 pm / Wednesday 7.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;18</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">++++ / +++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/farnham/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:farnhambc@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">3 Counties BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Online (Realbridge)</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Tuesday, 3.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">4&ndash;7</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+ / ++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/3counties/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:3countiesbridge@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Yateley &amp; Hawley BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Online (BBO)</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 7.30 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/yateleyhawleybc/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:chairman@yhbc.org.uk" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">Camberley BC <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Online (BBO)</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Session</div>
+                        <div class="detail-value">Thursday, 7.00 pm</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tables</div>
+                        <div class="detail-value">3&ndash;4</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value"><span class="strength-dots">+++ / ++++</span></div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/camberley/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:members@bridgewebsemail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="club-name">3 Counties BC &mdash; Teaching <span class="badge badge-ebu">EBU</span></div>
+                    <div class="location">Various locations</div>
+                </div>
+                <div class="card-body">
+                    <div class="detail">
+                        <div class="detail-label">Sessions</div>
+                        <div class="detail-value">Various &mdash; contact for details</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Strength</div>
+                        <div class="detail-value">All levels &mdash; teaching available</div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="https://bridgewebs.com/3counties/" target="_blank" rel="noopener">Website</a>
+                    <a href="mailto:3countiesbridge@gmail.com" class="email-link" target="_blank">Email</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
