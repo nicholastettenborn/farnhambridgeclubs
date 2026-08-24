@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.farnhambridgeclubs.org.uk/sitemap.xml
