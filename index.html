@@ -916,23 +916,8 @@
         </footer>
     </div>
 
-    <script>
-        // Set to a GoatCounter site code to enable cookie-free visitor counting.
-        // Left empty, no request is made and no analytics script is loaded.
-        const GOATCOUNTER_SITE_CODE = '';
-
-        if (GOATCOUNTER_SITE_CODE) {
-            const counter = document.createElement('script');
-            counter.async = true;
-            counter.src = 'https://gc.zgo.at/count.js';
-            counter.dataset.goatcounter = `https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/count`;
-            document.head.appendChild(counter);
-        }
-    </script>
-
     <!-- Vercel Web Analytics. Only collects data when the site is served by Vercel, which
-         supplies both this script and the endpoint it reports to. On GitHub Pages the
-         request 404s and nothing is recorded. -->
+         supplies both this script and the endpoint it reports to. -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

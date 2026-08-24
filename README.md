@@ -107,11 +107,6 @@ not yet indexed.
 
 ## Visitor analytics
 
-Neither GitHub nor a plain static host tells you who visited. GitHub's Insights → Traffic tab
-counts views of the *repository page* on github.com, not visits to the published site.
-
-### Vercel Web Analytics
-
 `index.html` carries the Vercel Web Analytics snippet, pointing at Vercel's default
 `/_vercel/insights/script.js`. **The snippet alone does not start collection** — Web Analytics has
 to be enabled for the project in the Vercel dashboard, under the project's Analytics tab.
@@ -136,24 +131,8 @@ the `src` to a path of your choosing and add a matching rewrite in `vercel.json`
 }
 ```
 
-### GoatCounter
-
-`index.html` also has an inert hook for [GoatCounter](https://www.goatcounter.com), a host-agnostic
-alternative that is free for non-commercial use, sets no cookies, and collects no personal data, so
-it needs no cookie banner. To turn it on, register a site code and set it:
-
-```js
-const GOATCOUNTER_SITE_CODE = 'your-site-code';
-```
-
-While the value is empty no analytics script is requested at all. There is no harm in leaving both
-in place; whichever is unconfigured stays silent.
-
 ## Possible improvements
 
-- **An apex A record.** `farnhambridgeclubs.org.uk` without the `www` currently does not resolve,
-  so anyone typing the short form gets a browser error. Add an A record on `@` at Namecheap
-  pointing to the IP on the Vercel domain card; Vercel will then redirect it to the `www` form.
 - **An `og:image`.** Links shared on WhatsApp, Facebook, and X currently preview without a picture.
   Adding a 1200×630 image and an `og:image` tag would fix that.
 - **Contact forms instead of `mailto:` links.** Club secretaries' email addresses are currently in
