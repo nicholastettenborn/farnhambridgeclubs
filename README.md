@@ -15,12 +15,12 @@ Three addresses reach it, and only one is canonical:
 | --- | --- |
 | https://www.farnhambridgeclubs.org.uk/ | **Canonical.** The address to share and print. |
 | https://farnhambridgeclubs.vercel.app/ | Vercel's default deployment URL. |
-| https://nicholastettenborn.github.io/farnhambridgeclubs/ | Legacy GitHub Pages copy. |
 
-All three serve identical HTML from the same repository, and that HTML names the `www` custom
-domain as canonical, so search engines index it and ignore the other two. The duplicates are
-therefore harmless. Disabling GitHub Pages under Settings → Pages → Source → None would remove one
-of them if you prefer fewer addresses in circulation; nothing depends on it.
+Both serve identical HTML from the same repository, and that HTML names the `www` custom domain as
+canonical, so search engines index it and ignore the deployment URL.
+
+The site was originally published with GitHub Pages. That has been turned off, so the old
+`github.io` address no longer resolves.
 
 ### DNS
 
@@ -45,7 +45,7 @@ documentation.
 | `robots.txt` | Allows all crawlers and points them at the sitemap. |
 | `googlea39e2a4efc16efd8.html` | Google Search Console ownership proof. Do not delete or rename. |
 | `BingSiteAuth.xml` | Bing Webmaster Tools ownership proof. Do not delete or rename. |
-| `.nojekyll` | Stops GitHub Pages running Jekyll. Ignored by Vercel. |
+| `.nojekyll` | Left over from GitHub Pages. Ignored by Vercel; only matters if Pages is re-enabled. |
 | `source/` | The original Word documents the club listings came from. |
 
 ## Updating the club listings
